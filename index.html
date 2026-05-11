@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON VEIL — Silence is the new luxury</title>
+  <meta name="description" content="MAISON VEIL. Double-faced cashmere overcoat. 200 pieces per collection. Paris.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-live="polite">
+    <div class="preloader__wordmark" aria-label="MAISON VEIL">
+      <span>M</span><span>A</span><span>I</span><span>S</span><span>O</span><span>N</span><span>&nbsp;</span><span>&nbsp;</span><span>V</span><span>E</span><span>I</span><span>L</span>
+    </div>
+    <div class="preloader__track">
+      <div class="preloader__bar"></div>
+    </div>
+    <div class="preloader__pct">00%</div>
+  </div>
+
+  <!-- FLOATING NAV -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav__left">
+      <a href="#collection" class="nav__link">Collection</a>
+      <a href="#atelier" class="nav__link">Atelier</a>
+    </div>
+    <a href="#" class="nav__logo">MAISON VEIL</a>
+    <div class="nav__right">
+      <a href="#journal" class="nav__link">Journal</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: HERO -->
+  <section id="hero" class="section section--hero">
+    <div class="hero__text">
+      <h1 class="hero__line1">LE MANTEAU</h1>
+      <h1 class="hero__line2">NOIR</h1>
+      <p class="hero__sub">SS 2026 — PARIS</p>
+    </div>
+    <div class="hero__scroll-label">SCROLL TO DISCOVER</div>
+    <div class="hero__gold-line" aria-hidden="true"></div>
+    <div class="hero__scroll-indicator" aria-hidden="true"></div>
+    <svg class="hero__grain" aria-hidden="true">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
+  </section>
+
+  <!-- SECTION 2: SCROLL ANIMATION -->
+  <section id="scroll-stage" class="section section--scroll">
+    <div class="scroll__sticky">
+      <canvas id="scroll-canvas" aria-label="LE MANTEAU NOIR crafting process"></canvas>
+      <div class="scroll__vignette" aria-hidden="true"></div>
+      <div class="scroll__overlay scroll__overlay--studio" data-start="0" data-end="0.20">THE STUDIO</div>
+      <div class="scroll__overlay scroll__overlay--crafted" data-start="0.35" data-end="0.55">CRAFTED IN PARIS</div>
+      <div class="scroll__overlay scroll__overlay--belongs" data-start="0.70" data-end="0.85">WHERE IT BELONGS</div>
+      <div class="scroll__overlay scroll__overlay--title" data-start="0.90" data-end="1.0">LE MANTEAU NOIR</div>
+      <div class="scroll__progress" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PRODUCT REVEAL -->
+  <section id="collection" class="section section--product">
+    <div class="product__image">
+      <img src="fashion2.png" alt="LE MANTEAU NOIR — Double-faced cashmere overcoat" loading="lazy">
+    </div>
+    <div class="product__info">
+      <p class="product__eyebrow">N° 001 — SS 2026</p>
+      <h2 class="product__name">LE MANTEAU NOIR</h2>
+      <p class="product__sub">Double-faced cashmere overcoat</p>
+      <div class="product__divider" aria-hidden="true"></div>
+      <p class="product__desc">Cut from double-faced cashmere sourced exclusively from the Aragon region of Spain. Each coat requires 14 hours of hand-finishing in our Paris atelier. Structured shoulders. Hand-stitched buttonholes. A coat that outlasts trends because it was never part of one.</p>
+      <p class="product__price">€ 4,200</p>
+      <a href="#contact" class="product__cta">REQUEST TO PURCHASE</a>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MANIFESTO -->
+  <section class="section section--manifesto">
+    <div class="manifesto__inner">
+      <blockquote class="manifesto__quote">
+        <span class="manifesto__word">We</span>
+        <span class="manifesto__word">do</span>
+        <span class="manifesto__word">not</span>
+        <span class="manifesto__word">follow</span>
+        <span class="manifesto__word">seasons.</span>
+        <br>
+        <span class="manifesto__word">We</span>
+        <span class="manifesto__word">follow</span>
+        <span class="manifesto__word">conviction.</span>
+      </blockquote>
+      <div class="manifesto__line" aria-hidden="true"></div>
+      <p class="manifesto__credit">MAISON VEIL — EST. PARIS 2019</p>
+      <p class="manifesto__credit">200 PIECES PER COLLECTION. NO REPRINTS.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ATELIER STRIP -->
+  <section id="atelier" class="section section--atelier">
+    <div class="atelier__bg-text" aria-hidden="true">ATELIER</div>
+    <div class="atelier__stats">
+      <div class="atelier__block">
+        <span class="atelier__number" data-target="14">0</span>
+        <span class="atelier__label">Hours of hand-finishing per coat</span>
+      </div>
+      <div class="atelier__divider" aria-hidden="true"></div>
+      <div class="atelier__block">
+        <span class="atelier__number" data-target="200">0</span>
+        <span class="atelier__label">Pieces per collection, worldwide</span>
+      </div>
+      <div class="atelier__divider" aria-hidden="true"></div>
+      <div class="atelier__block">
+        <span class="atelier__number" data-target="2019">0</span>
+        <span class="atelier__label">Founded in the 14th arrondissement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA -->
+  <section id="contact" class="section section--cta">
+    <div class="cta__inner">
+      <p class="cta__eyebrow">PRIVATE APPOINTMENTS AVAILABLE</p>
+      <h2 class="cta__headline">Worn by few.</h2>
+      <h2 class="cta__headline cta__headline--gold">Forgotten by none.</h2>
+      <p class="cta__body">MAISON VEIL accepts inquiries by appointment only. Each client is received personally in our Paris atelier.</p>
+      <a href="mailto:maison-veil@paris.fr" class="cta__button">INQUIRE NOW</a>
+      <p class="cta__email">maison-veil@paris.fr</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FOOTER -->
+  <footer class="section section--footer">
+    <div class="footer__inner">
+      <a href="#" class="footer__logo">MAISON VEIL</a>
+      <p class="footer__copy">© 2026 MAISON VEIL. PARIS.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Pinterest" class="footer__icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.08 2.46 7.58 5.97 9.12-.08-.74-.16-1.88.03-2.69.17-.73 1.09-4.63 1.09-4.63s-.28-.56-.28-1.38c0-1.29.75-2.26 1.68-2.26.79 0 1.18.6 1.18 1.31 0 .8-.51 1.99-.77 3.1-.22.92.46 1.67 1.37 1.67 1.64 0 2.9-1.73 2.9-4.23 0-2.21-1.59-3.76-3.86-3.76-2.63 0-4.17 1.97-4.17 4.01 0 .79.31 1.64.69 2.1.08.09.09.17.07.27l-.26 1.04c-.04.17-.14.2-.32.12-1.2-.56-1.95-2.31-1.95-3.72 0-3.03 2.2-5.81 6.35-5.81 3.33 0 5.92 2.38 5.92 5.55 0 3.31-2.09 5.98-4.99 5.98-.97 0-1.89-.51-2.2-1.11l-.6 2.28c-.22.84-.81 1.89-1.2 2.53.9.28 1.86.43 2.85.43 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="TikTok" class="footer__icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cursor" aria-hidden="true">
+    <span class="cursor__text"></span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
