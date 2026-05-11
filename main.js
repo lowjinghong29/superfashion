@@ -9,6 +9,7 @@
   // --- Constants ---
   var TOTAL_FRAMES = 193;
   var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IS_MOBILE = window.innerWidth < 768;
   var FRAME_PATH = 'frames/frame_';
   var PRIORITY_COUNT = 20;
   var BATCH_SIZE = 20;
@@ -136,17 +137,25 @@
     }
   }
 
-  // Start loading
-  loadAllFrames();
+  // Start loading (desktop only — mobile uses video fallback)
+  if (!IS_MOBILE) {
+    loadAllFrames();
+  } else {
+    // Mobile: show brand moment briefly, then reveal page
+    preloaderBar.style.width = '100%';
+    preloaderPct.textContent = '100%';
+    setTimeout(finishPreloader, 1200);
+  }
 
   // --- Canvas setup ---
   var canvas = document.getElementById('scroll-canvas');
-  var ctx = canvas.getContext('2d');
+  var ctx = !IS_MOBILE ? canvas.getContext('2d') : null;
   var scrollSection = document.getElementById('scroll-stage');
   var progressBar = document.querySelector('.scroll__progress');
   var overlays = document.querySelectorAll('.scroll__overlay');
 
   function resizeCanvas() {
+    if (IS_MOBILE) return;
     var dpr = window.devicePixelRatio || 1;
     canvas.width = canvas.offsetWidth * dpr;
     canvas.height = canvas.offsetHeight * dpr;
@@ -156,7 +165,7 @@
 
   // --- Draw frame cover-fit ---
   function drawFrame(index) {
-    if (index < 0 || index >= TOTAL_FRAMES || !frames[index]) return;
+    if (IS_MOBILE || index < 0 || index >= TOTAL_FRAMES || !frames[index]) return;
 
     var img = frames[index];
     var cw = canvas.offsetWidth;
@@ -263,20 +272,23 @@
   });
 
   // --- Init scroll listeners ---
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (!IS_MOBILE) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   window.addEventListener('scroll', updateNav, { passive: true });
 
-  // Initial sizing
-  resizeCanvas();
+  // Initial sizing + first frame (desktop only)
+  if (!IS_MOBILE) {
+    resizeCanvas();
 
-  // Draw first frame when available
-  var firstFrameCheck = setInterval(function () {
-    if (frames[0]) {
-      drawFrame(0);
-      currentFrame = 0;
-      clearInterval(firstFrameCheck);
-    }
-  }, 50);
+    var firstFrameCheck = setInterval(function () {
+      if (frames[0]) {
+        drawFrame(0);
+        currentFrame = 0;
+        clearInterval(firstFrameCheck);
+      }
+    }, 50);
+  }
 
   // --- IntersectionObserver for section reveals ---
 
@@ -413,11 +425,9 @@
   }
 
   // --- Mobile fallback: autoplay video instead of canvas ---
-  if (window.innerWidth < 768) {
+  if (IS_MOBILE) {
     var scrollSticky = document.querySelector('.scroll__sticky');
-    if (scrollSticky && canvas) {
-      canvas.style.display = 'none';
-
+    if (scrollSticky) {
       var video = document.createElement('video');
       video.src = 'video.mp4';
       video.autoplay = true;
