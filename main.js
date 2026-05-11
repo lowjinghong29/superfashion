@@ -66,25 +66,40 @@
   }
 
   // --- Complete preloader and unlock scroll ---
+  // Choreographed 3-beat exit: wordmark fades → line pulses → overlay fades
   function finishPreloader() {
     if (scrollUnlocked) return;
     scrollUnlocked = true;
 
+    var wordmark = preloader.querySelector('.preloader__wordmark');
+    var pctEl = preloader.querySelector('.preloader__pct');
+
+    // Beat 1: Wordmark and percentage fade out (0.5s)
+    wordmark.classList.add('fading');
+    pctEl.classList.add('fading');
+
+    // Beat 2: Gold line pulses once (at 0.5s, lasts 0.6s)
+    var track = preloader.querySelector('.preloader__track');
+    setTimeout(function () {
+      track.classList.add('pulse');
+    }, 500);
+
+    // Beat 3: Entire preloader fades out (at 1.1s, lasts 0.8s)
     setTimeout(function () {
       preloader.classList.add('done');
       document.documentElement.classList.add('loaded');
 
-      // Trigger hero entrance
+      // Trigger hero entrance 300ms into the preloader fade
       setTimeout(function () {
         var heroText = document.querySelector('.hero__text');
         if (heroText) heroText.classList.add('animate');
       }, 300);
 
-      // Remove preloader from DOM after transition
+      // Remove preloader from DOM after fade completes
       setTimeout(function () {
         preloader.remove();
       }, 1000);
-    }, 400);
+    }, 1100);
   }
 
   // --- Load frames: priority first, then batched ---

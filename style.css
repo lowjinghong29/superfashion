@@ -78,6 +78,11 @@ img {
   letter-spacing: 0.4em;
   color: var(--offwhite);
   display: flex;
+  transition: opacity 0.5s var(--ease-drift);
+}
+
+.preloader__wordmark.fading {
+  opacity: 0;
 }
 
 .preloader__wordmark span {
@@ -112,6 +117,20 @@ img {
   color: var(--stone);
   letter-spacing: 0.2em;
   margin-top: 16px;
+  transition: opacity 0.5s var(--ease-drift);
+}
+
+.preloader__pct.fading {
+  opacity: 0;
+}
+
+@keyframes barPulse {
+  0% { opacity: 1; box-shadow: 0 0 6px rgba(184, 151, 90, 0.5); }
+  100% { opacity: 0.2; box-shadow: none; }
+}
+
+.preloader__track.pulse {
+  animation: barPulse 0.6s var(--ease-drift) forwards;
 }
 
 /* ========================================
