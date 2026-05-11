@@ -191,12 +191,6 @@ img {
   position: absolute;
   bottom: 10vh;
   left: 8vw;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-luxury);
-}
-
-.hero__text.animate {
-  opacity: 1;
 }
 
 .hero__text.animate .hero__line1,
