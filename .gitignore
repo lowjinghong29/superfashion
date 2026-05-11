@@ -1,0 +1,16 @@
+# Video frames (regenerate with ffmpeg — see README)
+frames/
+
+# Source video
+video.mp4
+
+# Product images (replace with your own)
+fashion1.png
+fashion2.png
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

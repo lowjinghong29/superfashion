@@ -8,6 +8,7 @@
 
   // --- Constants ---
   var TOTAL_FRAMES = 193;
+  var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FRAME_PATH = 'frames/frame_';
   var PRIORITY_COUNT = 20;
   var BATCH_SIZE = 20;
@@ -70,6 +71,15 @@
   function finishPreloader() {
     if (scrollUnlocked) return;
     scrollUnlocked = true;
+
+    // Reduced motion: skip choreography, just show the page
+    if (REDUCED_MOTION) {
+      preloader.remove();
+      document.documentElement.classList.add('loaded');
+      var heroText = document.querySelector('.hero__text');
+      if (heroText) heroText.classList.add('animate');
+      return;
+    }
 
     var wordmark = preloader.querySelector('.preloader__wordmark');
     var pctEl = preloader.querySelector('.preloader__pct');
@@ -322,6 +332,12 @@
 
   function animateCounter(el) {
     var target = parseInt(el.dataset.target, 10);
+
+    if (REDUCED_MOTION) {
+      el.textContent = target;
+      return;
+    }
+
     var duration = 2000;
     var start = performance.now();
 

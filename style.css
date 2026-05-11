@@ -219,29 +219,28 @@ img {
   transform: translateY(0);
 }
 
-.hero__line1 {
+.hero__line1,
+.hero__line2 {
+  display: block;
   font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
   font-size: 11vw;
-  color: var(--offwhite);
-  letter-spacing: 0.05em;
   line-height: 0.95;
   opacity: 0;
   transform: translateY(60px);
   transition: opacity 1s var(--ease-luxury), transform 1s var(--ease-luxury);
 }
 
+.hero__line1 {
+  color: var(--offwhite);
+  letter-spacing: 0.05em;
+}
+
 .hero__line2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
   font-style: italic;
-  font-size: 11vw;
   color: var(--gold);
   letter-spacing: 0.08em;
-  line-height: 0.95;
-  opacity: 0;
-  transform: translateY(60px);
-  transition: opacity 1s var(--ease-luxury) 0.2s, transform 1s var(--ease-luxury) 0.2s;
+  transition-delay: 0.2s;
 }
 
 .hero__sub {
@@ -951,5 +950,33 @@ img {
     gap: 20px;
     text-align: center;
     padding: 0 24px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION (accessibility)
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero__scroll-indicator {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .manifesto__word {
+    clip-path: none;
+  }
+
+  .product__info {
+    opacity: 1;
+    transform: none;
   }
 }
