@@ -146,7 +146,8 @@
     var dx = (cw - dw) / 2;
     var dy = (ch - dh) / 2;
 
-    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#0D0D0D';
+    ctx.fillRect(0, 0, cw, ch);
     ctx.drawImage(img, dx, dy, dw, dh);
   }
 
